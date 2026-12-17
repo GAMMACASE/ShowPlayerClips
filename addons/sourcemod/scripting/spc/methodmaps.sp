@@ -407,14 +407,15 @@ methodmap Cbrush_t < AddressBase
 		public get() { return LoadFromAddress(this.Address + Cbrush_t_offsets[Cbrush_t_contents], NumberType_Int32); }
 	}
 	
+	//Newer CSS builds store numsides/firstbrushside as ints (cbrush_t is 12 bytes) instead of unsigned shorts
 	property int numsides
 	{
-		public get() { return LoadFromAddress(this.Address + Cbrush_t_offsets[Cbrush_t_numsides], NumberType_Int16); }
+		public get() { return LoadFromAddress(this.Address + Cbrush_t_offsets[Cbrush_t_numsides], Cbrush_t.Size() >= 12 ? NumberType_Int32 : NumberType_Int16); }
 	}
 	
 	property int firstbrushside
 	{
-		public get() { return LoadFromAddress(this.Address + Cbrush_t_offsets[Cbrush_t_firstbrushside], NumberType_Int16); }
+		public get() { return LoadFromAddress(this.Address + Cbrush_t_offsets[Cbrush_t_firstbrushside], Cbrush_t.Size() >= 12 ? NumberType_Int32 : NumberType_Int16); }
 	}
 	
 	public int GetBox()
@@ -424,7 +425,7 @@ methodmap Cbrush_t < AddressBase
 	
 	public bool IsBox()
 	{
-		return this.numsides == NUMSIDES_BOXBRUSH;
+		return this.numsides == (Cbrush_t.Size() >= 12 ? NUMSIDES_BOXBRUSH_WIDE : NUMSIDES_BOXBRUSH);
 	}
 	
 	public static int Size()

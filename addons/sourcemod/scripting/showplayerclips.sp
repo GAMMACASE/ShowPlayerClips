@@ -19,6 +19,7 @@
 
 #define MAX_LEAF_PVERTS 128
 #define NUMSIDES_BOXBRUSH 0xFFFF
+#define NUMSIDES_BOXBRUSH_WIDE -1
 
 public Plugin myinfo = 
 {
